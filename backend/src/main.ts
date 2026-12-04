@@ -1,0 +1,2 @@
+import 'reflect-metadata'; import { Logger } from '@nestjs/common'; import { NestFactory } from '@nestjs/core'; import { AppModule } from './app.module'; import { configureApp } from './bootstrap'; import { JsonLogger } from './common/json-logger';
+async function bootstrap() {const app=await NestFactory.create(AppModule,{rawBody:false,logger:new JsonLogger()}); configureApp(app); const port=Number(process.env.PORT ?? 3001); await app.listen(port,'0.0.0.0'); Logger.log(`yoSIM API listening on ${port}`);} bootstrap().catch(e=>{Logger.error(e);process.exit(1)});

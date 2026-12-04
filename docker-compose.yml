@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: yosim
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-development-only}
+      POSTGRES_DB: yosim
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yosim -d yosim"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgres://yosim:${POSTGRES_PASSWORD:-local-development-only}@db:5432/yosim
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8081}
+    ports: ["3001:3001"]
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -c "pnpm --filter @yosim/backend db:migrate && pnpm --filter @yosim/backend start"
+volumes:
+  postgres_data:

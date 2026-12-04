@@ -1,0 +1,2 @@
+import { ApiProperty } from '@nestjs/swagger'; import { IsEmail, IsEmpty, IsOptional, IsString, MaxLength, MinLength } from 'class-validator';
+export class CreateContactMessageDto { @ApiProperty() @IsString() @MaxLength(160) @MinLength(2) name!: string; @ApiProperty() @IsEmail() @MaxLength(320) @MinLength(2) email!: string; @ApiProperty() @IsString() @MaxLength(4000) @MinLength(2) message!: string; @IsOptional() @IsEmpty() website?: string; }

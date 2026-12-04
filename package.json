@@ -1,0 +1,20 @@
+{
+  "name": "yosim",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @yosim/backend dev",
+    "dev:mobile": "pnpm --filter @yosim/mobile start",
+    "mobile:android": "pnpm --filter @yosim/mobile android",
+    "mobile:ios": "pnpm --filter @yosim/mobile ios",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @yosim/backend db:migrate",
+    "contracts:generate": "pnpm --filter @yosim/backend openapi && pnpm --filter @yosim/api-contracts generate"
+  }
+}

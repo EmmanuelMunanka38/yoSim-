@@ -1,0 +1,2 @@
+import { Controller, Get, ServiceUnavailableException } from '@nestjs/common'; import { ApiTags } from '@nestjs/swagger'; import { DataSource } from 'typeorm';
+@ApiTags('health') @Controller('health') export class HealthController { constructor(private readonly db:DataSource) {} @Get('live') live() {return {status:'ok'};} @Get('ready') async ready() { if(!this.db.isInitialized) throw new ServiceUnavailableException('Database unavailable'); await this.db.query('SELECT 1'); return {status:'ok',database:'connected'}; } }

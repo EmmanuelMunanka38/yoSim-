@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/.next
+**/dist
+mobile/.expo
+mobile/android
+mobile/ios
+.git
+.env
+work
+outputs

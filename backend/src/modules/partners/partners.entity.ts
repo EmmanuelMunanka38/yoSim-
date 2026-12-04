@@ -1,0 +1,2 @@
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+@Entity('partnership_applications') export class PartnershipApplication { @PrimaryGeneratedColumn('uuid') id!: string; @Column({name:'organization',type:'varchar',length:160}) organization!: string; @Column({name:'contact_name',type:'varchar',length:160}) contactName!: string; @Column({name:'email',type:'varchar',length:320}) email!: string; @Column({name:'message',type:'text'}) message!: string; @CreateDateColumn({name:'created_at',type:'timestamptz'}) createdAt!: Date; }
