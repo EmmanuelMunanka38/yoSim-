@@ -20,8 +20,9 @@ export default function ActivityScreen() {
   const [callFilter, setCallFilter] = useState<CallFilter>('All');
   const activity = useDemoStore(s => s.activity);
   const transactions = useDemoStore(s => s.transactions);
-  const calls = activity.filter((item): item is CallRecord => item.type === 'call').filter(item => callFilter === 'All' || item.direction === callFilter.toLowerCase());
-  const messages = activity.filter((item): item is MessageThread => item.type === 'message');
+  const calls = activity.filter((item): item is CallRecord => item.type === 'call').filter(item => callFilter === 'All' || item.direction === callFilter.toLowerCase()).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const messages = activity.filter((item): item is MessageThread => item.type === 'message').sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const sortedTransactions = [...transactions].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const callIcon = (direction: CallRecord['direction']) => {
     const Icon = direction === 'incoming' ? PhoneIncoming : direction === 'outgoing' ? PhoneOutgoing : direction === 'missed' ? PhoneMissed : PhoneCall;
     return <Icon size={21} color={p.text} strokeWidth={1.8} />;
@@ -42,7 +43,7 @@ export default function ActivityScreen() {
       <View className="flex-1"><Text className="text-base font-semibold" style={{ color: p.text }}>{item.title}</Text><Text className="mt-1 text-xs" numberOfLines={1} style={{ color: p.secondary }}>{item.subtitle}</Text></View>
       <View className="items-end gap-2"><Text className="text-xs" style={{ color: p.secondary }}>{activityDate(item.createdAt)}</Text>{item.unread ? <View className="h-2 w-2 rounded-full" style={{ backgroundColor: p.text }} /> : <ChevronRight size={16} color={p.secondary} />}</View>
     </Pressable>) : <Text className="py-12 text-center text-sm" style={{ color: p.secondary }}>No demo conversations yet.</Text>)}
-    {tab === 'Transactions' && (transactions.length ? transactions.map(item => <Pressable key={item.id} onPress={() => router.push({ pathname: '/activity/transactions/[id]', params: { id: item.id } })} accessibilityRole="button" accessibilityLabel={'Open transaction ' + item.title} className="min-h-20 flex-row items-center gap-3 border-b py-3" style={{ borderColor: p.border }}>
+    {tab === 'Transactions' && (sortedTransactions.length ? sortedTransactions.map(item => <Pressable key={item.id} onPress={() => router.push({ pathname: '/activity/transactions/[id]', params: { id: item.id } })} accessibilityRole="button" accessibilityLabel={'Open transaction ' + item.title} className="min-h-20 flex-row items-center gap-3 border-b py-3" style={{ borderColor: p.border }}>
       <View className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.background }}><ReceiptText size={21} color={p.text} strokeWidth={1.8} /></View>
       <View className="flex-1"><Text className="text-base font-semibold" style={{ color: p.text }}>{item.title}</Text><Text className="mt-1 text-xs capitalize" style={{ color: p.secondary }}>{item.methodLabel} · {item.status}</Text></View>
       <View className="items-end gap-1"><Text className="text-sm font-semibold" style={{ color: p.text }}>{money(item.amountTzs)}</Text><Text className="text-xs" style={{ color: p.secondary }}>{activityDate(item.createdAt)}</Text></View>

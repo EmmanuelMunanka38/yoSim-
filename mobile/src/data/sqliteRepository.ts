@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import type { DemoData, EsimProfile, EsimRepository, Scenario } from '../domain/types';
-import { createScenario, seededActivity } from './mock';
+import { createScenario, seededActivity, seededTransactions } from './mock';
 
 const keys = ['profiles', 'notices', 'payments', 'transactions', 'activity', 'preferences', 'scenario'] as const;
 let databasePromise: Promise<SQLite.SQLiteDatabase> | undefined;
@@ -29,7 +29,11 @@ export class SqliteDemoRepository implements EsimRepository {
       profiles: values.profiles ?? fallback.profiles,
       notices: values.notices ?? fallback.notices,
       payments: values.payments ?? fallback.payments,
-      transactions: values.transactions ?? fallback.transactions,
+      transactions: (() => {
+        const saved = values.transactions ?? [];
+        return [...saved, ...seededTransactions().filter(sample => !saved.some(item => item.id === sample.id))]
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      })(),
       activity: (() => {
         const saved = values.activity ?? [];
         const seeded = seededActivity();
@@ -38,11 +42,16 @@ export class SqliteDemoRepository implements EsimRepository {
             const existing = saved.find(item => item.id === sample.id);
             if (!existing) return sample;
             if (existing.type === 'call' && 'direction' in existing) return existing;
-            if (existing.type === 'message' && 'messages' in existing) return existing;
+            if (existing.type === 'message' && 'messages' in existing && sample.type === 'message') {
+              const messages = [...existing.messages, ...sample.messages.filter(message => !existing.messages.some(savedMessage => savedMessage.id === message.id))]
+                .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+              const latest = messages[messages.length - 1];
+              return { ...existing, messages, subtitle: latest?.body ?? existing.subtitle, createdAt: latest?.createdAt ?? existing.createdAt };
+            }
             return sample;
           }),
           ...saved.filter(item => !seeded.some(sample => sample.id === item.id)),
-        ];
+        ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
       })(),
       preferences: values.preferences ?? fallback.preferences,
       scenario: values.scenario ?? fallback.scenario,
