@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { demoRepository } from '../data/sqliteRepository';
 import { createScenario, networkById, planById } from '../data/mock';
-import type { CheckoutDraft, DemoData, EsimProfile, NetworkId, PaymentMethod, Preferences, Scenario } from '../domain/types';
+import type { CheckoutDraft, DemoData, EsimProfile, PaymentMethod, Preferences, Scenario } from '../domain/types';
 
 type Preferred = 'preferredCalls' | 'preferredSms' | 'preferredData';
 interface DemoStore extends DemoData {
@@ -23,6 +23,8 @@ interface DemoStore extends DemoData {
   markRead: (id: string) => Promise<void>;
   markAllRead: () => Promise<void>;
   deleteNotice: (id: string) => Promise<void>;
+  markThreadRead: (id: string) => Promise<void>;
+  sendDemoMessage: (id: string, body: string) => Promise<void>;
   updatePreferences: (patch: Partial<Preferences>) => Promise<void>;
 }
 const seed = createScenario('multiple');
@@ -124,6 +126,20 @@ export const useDemoStore = create<DemoStore>((set, get) => {
     markRead: async noticeId => { set(s => ({ notices: s.notices.map(n => n.id === noticeId ? { ...n, read: true } : n) })); await save(); },
     markAllRead: async () => { set(s => ({ notices: s.notices.map(n => ({ ...n, read: true })) })); await save(); },
     deleteNotice: async noticeId => { set(s => ({ notices: s.notices.filter(n => n.id !== noticeId) })); await save(); },
+    markThreadRead: async threadId => {
+      set(s => ({ activity: s.activity.map(item => item.type === 'message' && item.id === threadId ? { ...item, unread: false } : item) }));
+      await save();
+    },
+    sendDemoMessage: async (threadId, body) => {
+      const message = body.trim();
+      if (!message) return;
+      const createdAt = new Date().toISOString();
+      set(s => ({ activity: s.activity.map(item => item.type === 'message' && item.id === threadId ? {
+        ...item, subtitle: message, createdAt, unread: false,
+        messages: [...item.messages, { id: id('demo-message'), body: message, createdAt, sender: 'me' as const }],
+      } : item) }));
+      await save();
+    },
     updatePreferences: async patch => { set(s => ({ preferences: { ...s.preferences, ...patch } })); await save(); },
   };
 });

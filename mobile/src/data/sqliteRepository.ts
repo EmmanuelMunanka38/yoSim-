@@ -1,6 +1,6 @@
 import * as SQLite from 'expo-sqlite';
 import type { DemoData, EsimProfile, EsimRepository, Scenario } from '../domain/types';
-import { createScenario } from './mock';
+import { createScenario, seededActivity } from './mock';
 
 const keys = ['profiles', 'notices', 'payments', 'transactions', 'activity', 'preferences', 'scenario'] as const;
 let databasePromise: Promise<SQLite.SQLiteDatabase> | undefined;
@@ -30,7 +30,20 @@ export class SqliteDemoRepository implements EsimRepository {
       notices: values.notices ?? fallback.notices,
       payments: values.payments ?? fallback.payments,
       transactions: values.transactions ?? fallback.transactions,
-      activity: values.activity ?? fallback.activity,
+      activity: (() => {
+        const saved = values.activity ?? [];
+        const seeded = seededActivity();
+        return [
+          ...seeded.map(sample => {
+            const existing = saved.find(item => item.id === sample.id);
+            if (!existing) return sample;
+            if (existing.type === 'call' && 'direction' in existing) return existing;
+            if (existing.type === 'message' && 'messages' in existing) return existing;
+            return sample;
+          }),
+          ...saved.filter(item => !seeded.some(sample => sample.id === item.id)),
+        ];
+      })(),
       preferences: values.preferences ?? fallback.preferences,
       scenario: values.scenario ?? fallback.scenario,
     };

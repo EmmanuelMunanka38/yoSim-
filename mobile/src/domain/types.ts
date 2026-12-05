@@ -25,7 +25,29 @@ export interface Plan { id: string; networkId: NetworkId; name: string; category
 export interface PaymentMethod { id: string; kind: 'mpesa' | 'airtel-money' | 'mixx' | 'card'; label: string; detail: string; }
 export interface Notice { id: string; title: string; body: string; createdAt: string; read: boolean; kind: 'plan' | 'security' | 'payment' | 'system'; }
 export interface Transaction { id: string; title: string; amountTzs: number; status: 'success' | 'failed' | 'pending'; createdAt: string; methodLabel: string; }
-export interface ActivityRecord { id: string; type: 'call' | 'message'; title: string; subtitle: string; createdAt: string; }
+export interface CallRecord {
+  id: string;
+  type: 'call';
+  title: string;
+  subtitle: string;
+  createdAt: string;
+  direction: 'incoming' | 'outgoing' | 'missed' | 'ongoing';
+  phoneNumber: string;
+  durationSeconds: number;
+  simLabel: string;
+}
+export interface ChatMessage { id: string; body: string; createdAt: string; sender: 'me' | 'them'; }
+export interface MessageThread {
+  id: string;
+  type: 'message';
+  title: string;
+  subtitle: string;
+  createdAt: string;
+  phoneNumber: string;
+  unread: boolean;
+  messages: ChatMessage[];
+}
+export type ActivityRecord = CallRecord | MessageThread;
 export interface Preferences { appearance: Appearance; notifications: boolean; maskNumbers: boolean; language: 'en' | 'sw'; analytics: boolean; }
 export interface DemoData { profiles: EsimProfile[]; notices: Notice[]; payments: PaymentMethod[]; transactions: Transaction[]; activity: ActivityRecord[]; preferences: Preferences; scenario: Scenario; }
 export interface CheckoutDraft { networkId?: NetworkId; planId?: string; paymentId?: string; existingProfileId?: string; createdProfileId?: string; result?: 'success' | 'failed'; }
