@@ -42,6 +42,8 @@ it('opens a chat, marks it read, and saves a demo message', async () => {
   await list.unmount();
   mockId = 'activity-message-1';
   await render(<MessageDetailScreen />);
+  expect(screen.getByTestId('message-list')).toBeTruthy();
+  expect(screen.getByTestId('message-composer')).toBeTruthy();
   await waitFor(() => expect(useDemoStore.getState().activity.find(item => item.id === mockId && item.type === 'message')).toMatchObject({ unread: false }));
   await fireEvent.changeText(screen.getByLabelText('Demo message'), 'See you at 3.');
   await fireEvent.press(screen.getByLabelText('Send demo message'));
