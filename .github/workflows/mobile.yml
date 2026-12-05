@@ -1,0 +1,16 @@
+name: Mobile
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: {version: 10.20.0}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm --filter @yosim/mobile typecheck
+      - run: pnpm --filter @yosim/mobile lint
+      - run: pnpm --filter @yosim/mobile test
+      - run: pnpm --filter @yosim/mobile exec expo install --check
