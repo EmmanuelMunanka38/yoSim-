@@ -2,7 +2,7 @@
 
 ## Stage 0 — Make the foundation reproducible
 
-Restore npm registry access, install dependencies, commit a new pnpm lockfile, and restore frozen installation in CI and Docker. Type check and lint the Expo app, run its Jest suite, launch it on iOS and Android, run backend tests, apply the migration, and verify the Compose health checks. Review the mock UI on small devices and against the final supplied reference image.
+The pnpm lockfile is committed, and mobile type checking, lint, and Jest run locally. GitHub Actions is paused until the team is ready for shared CI. Launch the app on iOS and Android, run backend tests, apply the migration, and verify Docker Compose health checks. Review the mock UI on small devices and against the final supplied reference image. The Home screen still needs its planned design pass.
 
 ## Stage 1 — Validate product and platform capabilities
 

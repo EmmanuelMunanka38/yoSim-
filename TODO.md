@@ -5,17 +5,19 @@
 - [x] Replace native Android and website workspaces with one Expo mobile workspace.
 - [x] Add mobile routes for home, onboarding, SIMs, and settings with explicit prototype states.
 - [x] Retain one NestJS backend, PostgreSQL migrations, OpenAPI generation, and public submission APIs.
-- [x] Replace Android and website CI jobs with a mobile TypeScript and Expo dependency check.
+- [x] Remove GitHub Actions workflows temporarily while the mobile prototype is prepared for other developers.
 - [x] Update repository docs to the mobile first, iOS and Android scope.
 - [x] Build interactive mock mobile screens for eSIMs, checkout, activity, notifications, profile, payments, and settings.
 - [x] Add fictional scenarios, local SQLite persistence, and Zustand actions.
 - [x] Add supplied network logo copies to mobile assets; use text for TTCL until an asset is provided.
+- [x] Add mock call filters, individual call and transaction pages, local message chats, and a monochrome UI pass.
+- [x] Commit a pnpm lockfile and run local mobile TypeScript and Jest checks.
 
 ## P0 — Critical
 
-- [ ] Install packages with npm registry access, generate and commit pnpm-lock.yaml, then restore frozen CI and Docker installs.
-- [ ] Run mobile type checking, Expo dependency validation, and launch on both iOS and Android.
-- [ ] Run mobile lint and Jest tests after dependencies install; fix any SDK-specific issues revealed by actual execution.
+- [ ] Launch and inspect the prototype on both iOS and Android, including small screens and keyboard behavior.
+- [ ] Run Expo dependency validation and review any SDK compatibility warnings.
+- [ ] Restore GitHub Actions checks when other developers join, then require them before merging.
 - [ ] Verify backend tests, migrations, health checks, and Docker Compose on a clean machine.
 - [ ] Validate Android and iOS telephony capabilities independently; document device, OS, permission, and Expo build constraints before implementing SIM access.
 - [ ] Confirm MVP user journeys and privacy requirements for mobile onboarding, SIM organization, and account data.

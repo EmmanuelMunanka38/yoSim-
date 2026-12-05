@@ -2,7 +2,7 @@
 
 yoSIM is a mobile communication management concept for Africa. This repository is the **project foundation**, not a finished product. One React Native application built with Expo targets iOS and Android. One NestJS application owns the REST API and PostgreSQL database. There is no marketing website or native Kotlin application in this repository.
 
-The mobile app is an interactive **offline demo**. It has Home, eSIM management and detail, a five-step simulated add flow, activity, notifications, payment methods, profile, and settings. Fictional profiles, preferences, notifications, and transactions are stored locally with Expo SQLite. The backend already has health checks and public submission endpoints retained from the earlier setup; the mobile app does not call them.
+The mobile app is an interactive **offline demo**. It has Home, eSIM management and detail, a five-step simulated add flow, activity, notifications, payment methods, profile, and settings. Activity includes mock incoming, outgoing, missed, and ongoing calls; local sample message chats; and individual transaction details. Replies stay on the device and are never sent as SMS. Fictional profiles, preferences, notifications, chats, and transactions are stored locally with Expo SQLite. The UI uses black, white, and gray with the supplied network logos. The backend already has health checks and public submission endpoints retained from the earlier setup; the mobile app does not call them.
 
 The next product goal is offline access to permitted local information after an eSIM is active, with airtime and SMS flows where a carrier and the operating system support them. Offline app access does not mean a purchase can complete without a reachable provider or that SMS works without cellular service. Android SMS inbox management would require a full default SMS app and native development build. In the primary African market, iOS should hand off SMS composition to the system app and cannot currently promise a unified device inbox. The capability plan is in [Offline use, eSIM, airtime, and SMS](docs/OFFLINE_MESSAGING.md).
 
@@ -16,7 +16,6 @@ The next product goal is offline access to permitted local information after an 
 | infrastructure/docker/ | Backend container build |
 | docker-compose.yml | Local PostgreSQL and backend services |
 | docs/ | Product, architecture, platform limits, security, data, API, and delivery notes |
-| .github/workflows/ | Backend, mobile, and dependency checks |
 
 The backend is a modular monolith. It has one application and one primary PostgreSQL database; modules share a process and are not separate services. Users, devices, and SIM profile tables exist for future work, but there is no account or SIM sync flow yet.
 
@@ -25,7 +24,7 @@ The backend is a modular monolith. It has one application and one primary Postgr
 - Node.js 22 or newer and pnpm 10.20.0 through Corepack.
 - Docker with Compose for PostgreSQL and optional containerized backend.
 - Expo Go and a device, or an Android emulator / iOS Simulator. iOS Simulator requires macOS and Xcode. Native builds require their respective platform toolchains.
-- Network access to the npm registry for the first install. Package installation was unavailable during this update, so a new pnpm-lock.yaml still needs to be generated.
+- Network access to the npm registry for the first install. A pnpm lockfile is committed for reproducible dependency resolution.
 
 Expo SDK 56, React Native 0.85.3, and React 19.2.3 are aligned with the [Expo SDK 56 reference](https://docs.expo.dev/versions/v56.0.0/) and [SDK 56 template](https://github.com/expo/expo/blob/sdk-56/templates/expo-template-default/package.json). The app uses Expo Router for routes.
 
@@ -81,6 +80,6 @@ When API integration is added to mobile, choose a reachable API URL for each dev
 
 ## Tests and delivery
 
-The backend has unit tests for environment validation and waitlist handling. Mobile Jest and React Native Testing Library tests cover mock scenarios, store actions, and key screens, but could not run here because npm registry access is unavailable. GitHub Actions is configured for backend checks, mobile type checking and Expo dependency checks, and dependency auditing. With npm registry access, run pnpm install and commit the generated lockfile before relying on frozen installs. Device launch, mobile type checking, database migration, Docker Compose startup, and CI execution remain unverified.
+The backend has unit tests for environment validation and waitlist handling. Mobile Jest and React Native Testing Library tests cover mock scenarios, store actions, activity navigation, demo chats, and key screens. Mobile type checking and all 15 Jest tests passed locally for this branch. GitHub Actions workflows are removed for now and can be restored when the team is ready for shared CI. Device launch, database migration, and Docker Compose startup remain unverified in this environment.
 
 For details, read [Architecture](docs/ARCHITECTURE.md), [Mobile](docs/MOBILE.md), [Offline use and messaging](docs/OFFLINE_MESSAGING.md), [Telephony](docs/TELEPHONY.md), and [TODO](TODO.md).

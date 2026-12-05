@@ -4,7 +4,11 @@
 
 The mobile/ workspace is a TypeScript React Native app using Expo SDK 56 and Expo Router. The app directory contains a root stack, four bottom tabs, and feature routes. Screens live in src/features. NativeWind handles layout, shared components live in src/components, and brand palettes live in src/theme. The four tabs are Home, eSIMs, Activity, and Profile.
 
-The prototype includes local eSIM profile management, a five-step simulated checkout, notifications, payment method labels, activity records, and preferences. Zustand holds the current UI state. src/data/sqliteRepository.ts persists profiles, notifications, payment methods, transactions, activity, scenario, and preferences as separate JSON documents in an Expo SQLite table. The initial data is explicitly fictional, and a developer-only scenario selector in Settings can reset it. No authentication, API client, real carrier subscription, or device telephony code exists.
+The prototype includes local eSIM profile management, a five-step simulated checkout, notifications, payment method labels, activity records, and preferences. The interface uses a restrained black, white, and gray palette; supplied network logos retain their own colors. The Home screen is an interim layout for a later design pass. The "New to eSIM?" sparkle link has been removed.
+
+The Activity tab has incoming, outgoing, missed, and sample ongoing calls with a direction filter and individual detail pages. Messages appear as conversations with local sample chat histories. Opening a thread marks it read; entering a reply adds a local demo bubble and never sends an SMS. Transactions open individual detail pages from Activity and Profile. All phone numbers are masked sample values, and no call log or SMS permission is requested.
+
+Zustand holds the current UI state. src/data/sqliteRepository.ts persists profiles, notifications, payment methods, transactions, activity, scenario, and preferences as separate JSON documents in an Expo SQLite table. It upgrades the earlier flat sample activity rows on read. The initial data is explicitly fictional, and a developer-only scenario selector in Settings can reset it. No authentication, API client, real carrier subscription, or device telephony code exists.
 
 The demo's local data and navigation work without a backend. A future production offline design still needs secure local storage, migrations, data retention, and explicit stale or pending states for real balances and purchases. SMS access and airtime transactions remain separate platform and carrier integrations; the app must not present demo data as a live carrier result. See [Offline use, eSIM, airtime, and SMS](OFFLINE_MESSAGING.md).
 
@@ -12,7 +16,7 @@ The demo's local data and navigation work without a backend. A future production
 
 Install dependencies at the repository root with pnpm install, then run pnpm dev:mobile. Use Expo Go with a compatible SDK 56 build, or a configured simulator. pnpm mobile:android and pnpm mobile:ios start Expo and attempt to open the corresponding emulator or simulator. Both platforms use the same JavaScript source. The platform specific app identifiers are in mobile/app.json; verify ownership and final identifiers before publishing.
 
-The application is an interactive prototype in source, but a successful device launch has not been verified in this environment because npm registry access was unavailable. A future development build will be required for any custom native telephony bridge; [Expo's development build guidance](https://docs.expo.dev/develop/development-builds/faq/) explains why Expo Go cannot load arbitrary native code.
+The application is an interactive prototype in source. TypeScript, lint, and Jest checks run locally; a successful device launch has not yet been verified. A future development build will be required for any custom native telephony bridge; [Expo's development build guidance](https://docs.expo.dev/develop/development-builds/faq/) explains why Expo Go cannot load arbitrary native code.
 
 ## File boundaries
 
