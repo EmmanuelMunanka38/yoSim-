@@ -10,7 +10,8 @@
       "bundleIdentifier": "com.yosim.app"
     },
     "android": {
-      "package": "com.yosim.app"
+      "package": "com.yosim.app",
+      "softwareKeyboardLayoutMode": "resize"
     },
     "plugins": ["expo-router"]
   }
