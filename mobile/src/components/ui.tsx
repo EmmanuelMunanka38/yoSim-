@@ -2,7 +2,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { Image, Modal, Pressable, Text, View, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link, usePathname, useRouter } from 'expo-router';
-import { ArrowLeft, Bell, CreditCard, House, Layers3, List, Plus, SimCard, UserRound, ChevronRight, WifiOff } from 'lucide-react-native';
+import { ArrowLeft, Bell, CreditCard, House, Layers3, List, Plus, Microchip, UserRound, ChevronRight, WifiOff } from 'lucide-react-native';
 import type { EsimProfile, Network, Notice, PaymentMethod, Plan } from '../domain/types';
 import { networkById } from '../data/mock';
 import { usePalette } from '../theme/usePalette';
@@ -17,6 +17,7 @@ const logos = {
   yas: require('../../assets/logos/networks/yas.png'),
   vodacom: require('../../assets/logos/networks/vodacom.png'),
 };
+const todayAtLaunch = new Date().toISOString().slice(0, 10);
 
 export function YoSimNetworkLogo({ network, size = 44 }: { network: Network; size?: number }) {
   const source = network.id === 'ttcl' ? null : logos[network.id];
@@ -47,13 +48,13 @@ export function YoSimDataProgress({ used, total }: { used: number; total: number
   const progress = total > 0 ? Math.min(100, Math.max(0, used / total * 100)) : 0;
   return <View className="gap-2">
     <View className="flex-row justify-between"><Text className="text-xs" style={{ color: p.secondary }}>Data used</Text><Text className="text-xs font-medium" style={{ color: p.text }}>{gb(used)} / {gb(total)}</Text></View>
-    <View className="h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: p.border }}><View className="h-full rounded-full" style={{ width: progress + '%', backgroundColor: p.primary }} /></View>
+    <View className="h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: p.border }}><View className="h-full rounded-full" style={{ width: `${progress}%`, backgroundColor: p.primary }} /></View>
   </View>;
 }
 export function YoSimEsimCard({ profile, onPress }: { profile: EsimProfile; onPress: () => void }) {
   const p = usePalette(); const network = networkById(profile.networkId);
   const masked = useDemoStore(s => s.preferences.maskNumbers);
-  const expired = new Date(profile.expiresAt).getTime() < Date.now();
+  const expired = profile.expiresAt < todayAtLaunch;
   return <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={'Open ' + profile.nickname + ' profile'} className="mb-3">
     <YoSimCard>
       <View className="flex-row items-center gap-3"><YoSimNetworkLogo network={network} size={48} />
@@ -67,7 +68,7 @@ export function YoSimEsimCard({ profile, onPress }: { profile: EsimProfile; onPr
 }
 export function YoSimEmptyState({ title, description, action, onAction }: { title: string; description: string; action?: string; onAction?: () => void }) {
   const p = usePalette();
-  return <View className="items-center px-6 py-12"><View className="mb-5 h-20 w-20 items-center justify-center rounded-full border" style={{ borderColor: p.border }}><SimCard size={36} strokeWidth={1.5} color={p.primary} /></View>
+  return <View className="items-center px-6 py-12"><View className="mb-5 h-20 w-20 items-center justify-center rounded-full border" style={{ borderColor: p.border }}><Microchip size={36} strokeWidth={1.5} color={p.primary} /></View>
     <Text className="text-center text-xl font-bold" style={{ color: p.text }}>{title}</Text><Text className="mt-2 text-center text-sm leading-6" style={{ color: p.secondary }}>{description}</Text>
     {action && onAction ? <View className="mt-6 w-full"><YoSimButton title={action} onPress={onAction} icon={<Plus size={18} color="#FFFFFF" />} /></View> : null}
   </View>;
@@ -119,7 +120,7 @@ export function YoSimLoadingState({ label = 'Loading your demo…' }: { label?: 
 export function YoSimHeader({ greeting = 'Good morning' }: { greeting?: string }) {
   const p = usePalette(); const unread = useDemoStore(s => s.notices.filter(n => !n.read).length);
   return <View className="mb-6 flex-row items-center justify-between"><View><Text className="text-2xl font-extrabold tracking-tight" style={{ color: p.primaryDark }}>yoSIM</Text><Text className="mt-1 text-sm" style={{ color: p.secondary }}>{greeting}, Amina</Text></View>
-    <View className="flex-row items-center gap-2"><Link href="/notifications" asChild><Pressable accessibilityRole="button" accessibilityLabel={'Notifications, ' + unread + ' unread'} className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.surface }}><Bell size={21} color={p.text} />{unread > 0 && <View className="absolute right-1 top-1 min-w-4 items-center rounded-full bg-red-500 px-1"><Text className="text-[10px] font-bold text-white">{unread}</Text></View>}</Pressable></Link>
+    <View className="flex-row items-center gap-2"><Link href="/notifications" asChild><Pressable accessibilityRole="button" accessibilityLabel={'Notifications, ' + unread + ' unread'} className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.surface }}><Bell size={21} color={p.text} />{unread > 0 && <View className="absolute right-1 top-1 min-w-4 items-center rounded-full px-1" style={{ backgroundColor: p.text }}><Text className="text-[10px] font-bold" style={{ color: p.surface }}>{unread}</Text></View>}</Pressable></Link>
       <Link href="/(tabs)/profile" asChild><Pressable accessibilityRole="button" accessibilityLabel="Open profile" className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.primaryDark }}><UserRound size={20} color="#FFFFFF" /></Pressable></Link>
     </View></View>;
 }

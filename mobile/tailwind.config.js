@@ -5,10 +5,10 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        teal: '#0E7490',
-        'teal-dark': '#075866',
-        navy: '#111827',
-        mist: '#F5F7FA',
+        teal: '#222222',
+        'teal-dark': '#111111',
+        navy: '#111111',
+        mist: '#F6F6F5',
       },
     },
   },

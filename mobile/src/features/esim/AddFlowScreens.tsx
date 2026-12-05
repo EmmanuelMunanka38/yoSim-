@@ -78,7 +78,7 @@ export function SuccessScreen() {
   return <View className="flex-1 justify-center px-6" style={{ backgroundColor: success ? p.primaryDark : p.background }}>
     <View className="items-center"><View className="h-20 w-20 items-center justify-center rounded-full" style={{ backgroundColor: success ? '#FFFFFF24' : p.error + '20' }}>{success ? <CircleCheck size={44} color="#FFFFFF" /> : <XCircle size={44} color={p.error} />}</View>
       <Text className="mt-6 text-center text-2xl font-bold" style={{ color: success ? '#FFFFFF' : p.text }}>{success ? (draft.existingProfileId ? 'Demo plan updated' : 'Demo eSIM added') : 'Demo payment failed'}</Text>
-      <Text className="mt-3 text-center text-sm leading-6" style={{ color: success ? '#D5F2F3' : p.secondary }}>{success ? 'Your changes are saved on this device. No real eSIM was installed or payment made.' : 'No real charge was made. Try another demo method.'}</Text>
+      <Text className="mt-3 text-center text-sm leading-6" style={{ color: success ? '#D4D4D4' : p.secondary }}>{success ? 'Your changes are saved on this device. No real eSIM was installed or payment made.' : 'No real charge was made. Try another demo method.'}</Text>
     </View>
     <View className="mt-10 gap-3">{success
       ? <Pressable onPress={() => { const target = draft.createdProfileId; clear(); if (target) router.replace({ pathname: '/esim/[id]', params: { id: target } }); else router.replace('/(tabs)/esims'); }} accessibilityRole="button" className="min-h-12 items-center justify-center rounded-xl bg-white"><Text className="font-bold" style={{ color: p.primaryDark }}>View eSIM profile</Text></Pressable>
