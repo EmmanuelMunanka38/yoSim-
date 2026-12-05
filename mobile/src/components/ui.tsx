@@ -119,7 +119,7 @@ export function YoSimLoadingState({ label = 'Loading your demo…' }: { label?: 
 }
 export function YoSimHeader({ greeting = 'Good morning' }: { greeting?: string }) {
   const p = usePalette(); const unread = useDemoStore(s => s.notices.filter(n => !n.read).length);
-  return <View className="mb-6 flex-row items-center justify-between"><View><Text className="text-2xl font-extrabold tracking-tight" style={{ color: p.primaryDark }}>yoSIM</Text><Text className="mt-1 text-sm" style={{ color: p.secondary }}>{greeting}, Amina</Text></View>
+  return <View className="mb-6 flex-row items-center justify-between"><View><Text className="text-2xl font-extrabold tracking-tight" style={{ color: p.text }}>yoSIM</Text><Text className="mt-1 text-sm" style={{ color: p.secondary }}>{greeting}, Amina</Text></View>
     <View className="flex-row items-center gap-2"><Link href="/notifications" asChild><Pressable accessibilityRole="button" accessibilityLabel={'Notifications, ' + unread + ' unread'} className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.surface }}><Bell size={21} color={p.text} />{unread > 0 && <View className="absolute right-1 top-1 min-w-4 items-center rounded-full px-1" style={{ backgroundColor: p.text }}><Text className="text-[10px] font-bold" style={{ color: p.surface }}>{unread}</Text></View>}</Pressable></Link>
       <Link href="/(tabs)/profile" asChild><Pressable accessibilityRole="button" accessibilityLabel="Open profile" className="h-11 w-11 items-center justify-center rounded-full" style={{ backgroundColor: p.primaryDark }}><UserRound size={20} color="#FFFFFF" /></Pressable></Link>
     </View></View>;
