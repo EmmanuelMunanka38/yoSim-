@@ -51,4 +51,13 @@ describe('persisted demo actions', () => {
     expect(useDemoStore.getState().preferences).toMatchObject({ appearance: 'dark', language: 'sw' });
     expect(write).toHaveBeenCalled();
   });
+  it('persists read state and local demo chat replies', async () => {
+    await useDemoStore.getState().markThreadRead('activity-message-1');
+    await useDemoStore.getState().sendDemoMessage('activity-message-1', '  See you there.  ');
+    const thread = useDemoStore.getState().activity.find(item => item.id === 'activity-message-1');
+    expect(thread).toMatchObject({ type: 'message', unread: false, subtitle: 'See you there.' });
+    if (thread?.type !== 'message') throw new Error('Expected demo chat');
+    expect(thread.messages.at(-1)).toMatchObject({ sender: 'me', body: 'See you there.' });
+    expect(write).toHaveBeenCalledWith(expect.objectContaining({ activity: expect.arrayContaining([expect.objectContaining({ id: 'activity-message-1', subtitle: 'See you there.' })]) }));
+  });
 });
