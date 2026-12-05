@@ -11,6 +11,7 @@
 - [x] Add fictional scenarios, local SQLite persistence, and Zustand actions.
 - [x] Add supplied network logo copies to mobile assets; use text for TTCL until an asset is provided.
 - [x] Add mock call filters, individual call and transaction pages, local message chats, and a monochrome UI pass.
+- [x] Place the demo chat composer at the bottom, support keyboard resize, and expand activity samples while retaining saved replies.
 - [x] Commit a pnpm lockfile and run local mobile TypeScript and Jest checks.
 
 ## P0 — Critical
