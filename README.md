@@ -80,6 +80,6 @@ When API integration is added to mobile, choose a reachable API URL for each dev
 
 ## Tests and delivery
 
-The backend has unit tests for environment validation and waitlist handling. Mobile Jest and React Native Testing Library tests cover mock scenarios, store actions, activity navigation, demo chats, and key screens. Mobile type checking and all 15 Jest tests passed locally for this branch. GitHub Actions workflows are removed for now and can be restored when the team is ready for shared CI. Device launch, database migration, and Docker Compose startup remain unverified in this environment.
+The backend has unit tests for environment validation and waitlist handling. Mobile Jest and React Native Testing Library tests cover mock scenarios, store actions, activity navigation, demo chats, and key screens. Mobile type checking, lint, all 16 Jest tests, and iOS and Android Expo bundle exports passed locally for this branch. GitHub Actions workflows are removed for now and can be restored when the team is ready for shared CI. Device launch, database migration, and Docker Compose startup remain unverified in this environment.
 
 For details, read [Architecture](docs/ARCHITECTURE.md), [Mobile](docs/MOBILE.md), [Offline use and messaging](docs/OFFLINE_MESSAGING.md), [Telephony](docs/TELEPHONY.md), and [TODO](TODO.md).
